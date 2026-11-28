@@ -29,6 +29,17 @@ void main() {
     expect(sacksCountLabel(11), '11 جوال');
   });
 
+  test('formatQuantity', () {
+    expect(formatQuantity(0), '0');
+    expect(formatQuantity(48), '48');
+    expect(formatQuantity(33.5), '33.5');
+    expect(formatQuantity(6.25), '6.25');
+    expect(formatQuantity(2000), '2,000');
+    expect(formatQuantity(1234.5), '1,234.5');
+    expect(formatQuantity(0.333), '0.33');
+    expect(formatQuantity(-0.5), '-0.5');
+  });
+
   test('itemsCountLabel', () {
     expect(itemsCountLabel(0), '0 بند');
     expect(itemsCountLabel(1), '1 بند');

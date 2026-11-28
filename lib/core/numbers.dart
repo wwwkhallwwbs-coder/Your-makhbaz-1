@@ -23,3 +23,15 @@ int? parseWholeNumber(String text) {
   }
   return int.tryParse(cleaned);
 }
+
+/// يقرأ عدداً غير سالب بكسر عشري اختياري من نص المستخدم: «20» أو «0.5» أو «٠٫٥».
+/// يتجاهل المسافات وفواصل الآلاف. يرجع null إن لم يكن النص عدداً.
+double? parseDecimal(String text) {
+  final cleaned = normalizeDigits(text)
+      .replaceAll('٫', '.')
+      .replaceAll(RegExp(r'[\s,،٬]'), '');
+  if (!RegExp(r'^\d+(\.\d+)?$').hasMatch(cleaned)) {
+    return null;
+  }
+  return double.tryParse(cleaned);
+}

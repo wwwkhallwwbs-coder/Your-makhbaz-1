@@ -94,6 +94,23 @@ String sacksCountLabel(int count) {
   return '$count ${isFew ? 'جوالات' : 'جوال'}';
 }
 
+/// كمية بكسر اختياري: 48 أو 33.5 أو 6.25 (خانتان عشريتان على الأكثر).
+String formatQuantity(double value) {
+  final hundredths = (value * 100).round();
+  final negative = hundredths < 0;
+  final absolute = hundredths.abs();
+  var text = formatThousands(absolute ~/ 100);
+  final cents = absolute % 100;
+  if (cents != 0) {
+    var fraction = cents.toString().padLeft(2, '0');
+    if (fraction.endsWith('0')) {
+      fraction = fraction.substring(0, 1);
+    }
+    text = '$text.$fraction';
+  }
+  return negative ? '-$text' : text;
+}
+
 /// «7 بنود»: من 3 إلى 10 بنود، وغير ذلك «بند» (1 بند، 2 بند، 11 بند).
 String itemsCountLabel(int count) {
   final isFew = count >= 3 && count <= 10;

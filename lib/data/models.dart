@@ -100,3 +100,27 @@ class MonthlyPersonal {
   final int count;
   final int total;
 }
+
+/// أصناف المخزون: الدقيق بالكيلو، والخميرة والغاز بالوحدة.
+enum StockItem { flour, yeast, gas }
+
+/// خانات صف المخزون اليومي القابلة للكتابة.
+enum StockField { opening, incoming, outgoing, used }
+
+/// صف مخزون صنف في يوم: الموجود أول اليوم والوارد والصادر والمستخدم.
+/// المتبقي يُحسب بـ `stockClosing` في `lib/core/accounting.dart`.
+class StockLine {
+  const StockLine({
+    required this.item,
+    required this.opening,
+    required this.incoming,
+    required this.outgoing,
+    required this.used,
+  });
+
+  final StockItem item;
+  final double opening;
+  final double incoming;
+  final double outgoing;
+  final double used;
+}

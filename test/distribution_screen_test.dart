@@ -54,6 +54,12 @@ void main() {
     await settle(tester);
   }
 
+  /// نص خانة الإدخال التي مفتاحه [key] (المفتاح على الخلية، والخانة بداخلها).
+  String fieldText(WidgetTester tester, Key key) {
+    final field = find.descendant(of: find.byKey(key), matching: find.byType(TextField));
+    return tester.widget<TextField>(field).controller!.text;
+  }
+
   /// يوم مفتوح بإنتاج المواصفة (9,040) وثلاثة موزعين بأرقام §4.2:
   /// 250 و300 و180 عيشة (730)، المسدد 22,500 و20,000 و10,000.
   ({
@@ -88,14 +94,8 @@ void main() {
 
     // الأسعار.
     expect(find.text('الأسعار'), findsOneWidget);
-    expect(tester.widget<TextField>(find.byKey(_windowPriceKey)).controller!.text, '100');
-    expect(
-      tester
-          .widget<TextField>(find.byKey(const ValueKey<String>('distribution-price')))
-          .controller!
-          .text,
-      '90',
-    );
+    expect(fieldText(tester, _windowPriceKey), '100');
+    expect(fieldText(tester, const ValueKey<String>('distribution-price')), '90');
 
     // حساب الشباك: 9,040 − 730 = 8,310 عيشة، وإيراده 831,000.
     expect(find.text('حساب الشباك'), findsOneWidget);
@@ -138,7 +138,8 @@ void main() {
     final controller = buildController(days, distribution, FakeSettings());
     await show(tester, controller);
 
-    expect(find.text('9,040'), findsOneWidget);
+    // بلا موزَّع: «المجموع الكلي» و«عيش الشباك» كلاهما 9,040.
+    expect(find.text('9,040'), findsNWidgets(2));
     await tester.enterText(find.byKey(ValueKey<String>('loaves-${info.id}')), '100');
     await settle(tester);
 

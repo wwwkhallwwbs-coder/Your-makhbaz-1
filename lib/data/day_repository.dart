@@ -134,6 +134,25 @@ class DayRepository {
     );
   }
 
+  /// يعدّل حجم العجنة الثابت (37.5 أو 50 كجم) في اليوم نفسه.
+  /// اليوم المقفل ترفضه القاعدة (trigger).
+  Future<void> updateBatchSize(String dayId, double sizeKg) async {
+    if (sizeKg != 37.5 && sizeKg != 50) {
+      throw ArgumentError.value(sizeKg, 'sizeKg', 'حجم العجنة 37.5 أو 50 كجم');
+    }
+    await _db.update(
+      'days',
+      {
+        'batch_size_kg': sizeKg,
+        'updated_at': nowIso(),
+        'synced': 0,
+        'device_id': deviceId,
+      },
+      where: 'id = ?',
+      whereArgs: [dayId],
+    );
+  }
+
   /// هل الإعدادات اللازمة لفتح يوم جديد مكتملة؟
   Future<bool> hasOpeningSettings() async => await _readOpeningSettings() != null;
 

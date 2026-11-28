@@ -21,4 +21,18 @@ void main() {
       expect(parseWholeNumber(bad), isNull, reason: '"$bad"');
     }
   });
+
+  test('قراءة عدد بكسر عشري', () {
+    expect(parseDecimal('20'), 20.0);
+    expect(parseDecimal('0.5'), 0.5);
+    expect(parseDecimal('٠٫٥'), 0.5);
+    expect(parseDecimal(' 1,200.5 '), 1200.5);
+    expect(parseDecimal('٢٥'), 25.0);
+  });
+
+  test('نصوص عشرية غير صالحة ترجع null', () {
+    for (final bad in ['', ' ', 'abc', '-5', '1e3', '.5', '5.', '1.2.3']) {
+      expect(parseDecimal(bad), isNull, reason: '"$bad"');
+    }
+  });
 }
